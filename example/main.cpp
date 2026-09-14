@@ -26,6 +26,12 @@ int main(int argc, char** argv)
             ImGui_ImplSDL3_ProcessEvent(&event);
             if (event.type == SDL_EVENT_QUIT)
             {
+                ImGui_ImplSDL3_Shutdown();
+                ImGui_ImplSDLRenderer3_Shutdown();
+                ImGui::DestroyContext();
+                SDL_DestroyRenderer(renderer);
+                SDL_DestroyWindow(window);
+                SDL_Quit();
                 return false;
             }
         }

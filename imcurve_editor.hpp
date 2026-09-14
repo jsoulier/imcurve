@@ -588,7 +588,7 @@ public:
                 }
             }
             samples.push_back(Project(end.Points[ImCurvePointType_Start], canvasMin, plotSize));
-            drawList->AddPolyline(samples.data(), samples.size(), sampleColor, ImDrawFlags_None, 2.0f);
+            drawList->AddPolyline(samples.data(), samples.size(), sampleColor, 2.0f, ImDrawFlags_None);
         }
         static constexpr float kUnselectedRadius = 3.0f;
         static constexpr float kSelectedRadius = 6.0f;
