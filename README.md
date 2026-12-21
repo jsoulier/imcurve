@@ -12,7 +12,7 @@ Unreal-style curve editor and runtime using Dear ImGui
 - Double LMB to add a point
 - LCtrl+LMB to select a point
 - LMB+drag to select or move points
-- Delete to remove selected points
+- Delete or Backspace to remove selected points
 - RMB+drag to pan
 - Mouse wheel to zoom
 - RMB to change the interpolation type
@@ -27,7 +27,8 @@ class Character
 {
 public:
     Character()
-        : Position{0.0f}
+        : Velocity{"Velocity"}
+        , Position{0.0f}
     {
     }
 
@@ -39,7 +40,7 @@ public:
 
     void RenderImGui()
     {
-        Velocity.Draw("Velocity");
+        Velocity.Draw();
     }
 
 private:

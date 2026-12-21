@@ -16,8 +16,8 @@ int main(int argc, char** argv)
     ImGui::CreateContext();
     ImGui_ImplSDL3_InitForSDLRenderer(window, renderer);
     ImGui_ImplSDLRenderer3_Init(renderer);
-    ImCurveEditor<float> curve1;
-    ImCurveEditor<float> curve2;
+    ImCurveEditor<float> curve1{"Curve 1"};
+    ImCurveEditor<double> curve2{"Curve 2"};
     while (true)
     {
         SDL_Event event;
@@ -39,8 +39,11 @@ int main(int argc, char** argv)
         ImGui_ImplSDL3_NewFrame();
         ImGui::NewFrame();
         ImGui::Begin("ImCurve");
-        curve1.Draw("Curve 1");
-        curve2.Draw("Curve 2");
+        if (ImGui::CollapsingHeader("Curves"))
+        {
+            curve1.Draw();
+            curve2.Draw();
+        }
         ImGui::End();
         ImGui::Render();
         ImGuiIO& io = ImGui::GetIO();

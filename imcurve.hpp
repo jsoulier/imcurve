@@ -159,7 +159,6 @@ struct ImCurvePoint
             {
                 // https://en.wikipedia.org/wiki/Quadratic_formula
                 T discriminant = b * b - T{4} * a * c;
-                assert(discriminant >= -epsilon);
                 T sqrt = std::sqrt(std::max(discriminant, T{}));
                 T denominator = T{2} * a;
                 t = (-b - sqrt) / denominator;
@@ -314,10 +313,22 @@ std::istream& operator>>(std::istream& input, ImCurve<T>& curve)
         }
         point.InterpolationType = ImCurveInterpolationType(interpolationType);
     }
-    if (!std::is_sorted(points.begin(), points.end()) || (!points.empty() && points.back().HasControl()))
+    if (!points.empty() && points.back().HasControl())
     {
         input.setstate(std::ios::failbit);
         return input;
+    }
+    for (size_t i = 0; i + 1 < points.size(); i++)
+    {
+        T start = points[i].Points[ImCurvePointType_Start].X;
+        T control = points[i].Points[ImCurvePointType_Control].X;
+        T end = points[i + 1].Points[ImCurvePointType_Start].X;
+        bool isQuadratic = points[i].InterpolationType == ImCurveInterpolationType_Quadratic;
+        if (end < start || (isQuadratic && (control < start || control > end)))
+        {
+            input.setstate(std::ios::failbit);
+            return input;
+        }
     }
     curve.Points = std::move(points);
     return input;

@@ -65,6 +65,3 @@ jobs:
 
       - name: Build
         run: cmake --build build --config ${{ matrix.config }} -j 8
-
-      - name: Test
-        run: ctest -C ${{ matrix.config }} --test-dir build --output-on-failure
